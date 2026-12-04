@@ -143,7 +143,12 @@ root.addEventListener("pointerdown", (e) => {
   }, 1200);
 });
 for (const type of ["pointerup", "pointerleave", "pointercancel"] as const) {
-  root.addEventListener(type, () => window.clearTimeout(pressTimer));
+  root.addEventListener(type, () => {
+    window.clearTimeout(pressTimer);
+    // The click that ends a long press may never arrive (the panel replaced the element), so the
+    // suppression must not outlive this gesture or it would swallow the next real tap.
+    if (suppressNextClick) window.setTimeout(() => (suppressNextClick = false), 0);
+  });
 }
 
 // Keep the lock-screen clock current.
