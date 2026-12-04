@@ -1,0 +1,25 @@
+{
+  "name": "gym-log-prototype",
+  "private": true,
+  "version": "0.2.0",
+  "description": "Interactive lo-fi prototype for an HCI course project: seeing last time and logging sets from the lock screen.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "globals": "^17.15.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.74.0",
+    "vite": "^6.4.6",
+    "vitest": "^3.2.7"
+  }
+}
